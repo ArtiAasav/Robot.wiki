@@ -61,16 +61,19 @@ Arduino programm loeb vastuvõtjalt tulevaid PWM-signaale ja tõlgendab need lii
 ## Kood
 
 // ===== RC INPUT (TG-IA6B) =====
+
 volatile uint32_t ch1Start, ch3Start;
 volatile uint16_t ch1Pulse = 1500, ch3Pulse = 1500;
 
 // ===== MOTOR PINS =====
+
 int IN1 = 8;
 int IN2 = 9;
 int IN3 = 6;
 int IN4 = 7;
 
 // ===== ISR CH1 (ROOL) =====
+
 void ISR_ch1() {
   static bool high = false;
   uint32_t t = micros();
@@ -85,6 +88,7 @@ void ISR_ch1() {
 }
 
 // ===== ISR CH3 (GAAS) =====
+
 void ISR_ch3() {
   static bool high = false;
   uint32_t t = micros();
@@ -99,7 +103,9 @@ void ISR_ch3() {
 }
 
 void setup() {
+
   // RC INPUT
+
   pinMode(2, INPUT);
   pinMode(3, INPUT);
 
@@ -107,6 +113,7 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(3), ISR_ch3, CHANGE);
 
   // MOTOR OUTPUT
+
   pinMode(IN1, OUTPUT);
   pinMode(IN2, OUTPUT);
   pinMode(IN3, OUTPUT);
@@ -125,10 +132,12 @@ void loop() {
   interrupts();
 
   // DEBUG
+
   Serial.print("CH1: "); Serial.print(ch1);
   Serial.print("  CH3: "); Serial.println(ch3);
 
   // ===== DEADZONE =====
+
   bool forward = ch3 > 1600;
   bool backward = ch3 < 1400;
   bool left = ch1 < 1400;
@@ -160,31 +169,37 @@ void loop() {
 }
 
 // ===== MOTOR FUNCTIONS =====
+
 // ===== MOTOR FUNCTIONS (PARANDATUD) =====
 
 // EDASI – mõlemad rattad samapidi
+
 void moveForward() {
   // Vasak mootor edasi
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
 
   // Parem mootor edasi (pööratud loogika)
+
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
 }
 
 // TAGASI – mõlemad rattad samapidi
+
 void moveBackward() {
   // Vasak mootor tagasi
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
 
   // Parem mootor tagasi (pööratud loogika)
+
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
 }
 
 // VASAK pööre (parem ratas liigub)
+
 void turnLeft() {
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, LOW);
@@ -194,6 +209,7 @@ void turnLeft() {
 }
 
 // PAREM pööre (vasak ratas liigub)
+
 void turnRight() {
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
@@ -203,6 +219,7 @@ void turnRight() {
 }
 
 // TAGASI + VASAK
+
 void turnLeftBackward() {
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, LOW);
@@ -212,6 +229,7 @@ void turnLeftBackward() {
 }
 
 // TAGASI + PAREM
+
 void turnRightBackward() {
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
