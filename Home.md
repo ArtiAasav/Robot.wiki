@@ -58,9 +58,175 @@ Arduino programm loeb vastuvõtjalt tulevaid PWM-signaale ja tõlgendab need lii
 - Mootorite kiiruse ja suuna juhtimine
 - Edasi-, tagasi- ja pööramisliikumised
 
-Siia tuleb lisada:
-- Arduino programmikood
-- Kommentaarid koodi selgitamiseks
+## Kood
+
+// ===== RC INPUT (TG-IA6B) =====
+volatile uint32_t ch1Start, ch3Start;
+volatile uint16_t ch1Pulse = 1500, ch3Pulse = 1500;
+
+// ===== MOTOR PINS =====
+int IN1 = 8;
+int IN2 = 9;
+int IN3 = 6;
+int IN4 = 7;
+
+// ===== ISR CH1 (ROOL) =====
+void ISR_ch1() {
+  static bool high = false;
+  uint32_t t = micros();
+
+  if (digitalRead(2)) {
+    ch1Start = t;
+    high = true;
+  } else if (high) {
+    ch1Pulse = (uint16_t)(t - ch1Start);
+    high = false;
+  }
+}
+
+// ===== ISR CH3 (GAAS) =====
+void ISR_ch3() {
+  static bool high = false;
+  uint32_t t = micros();
+
+  if (digitalRead(3)) {
+    ch3Start = t;
+    high = true;
+  } else if (high) {
+    ch3Pulse = (uint16_t)(t - ch3Start);
+    high = false;
+  }
+}
+
+void setup() {
+  // RC INPUT
+  pinMode(2, INPUT);
+  pinMode(3, INPUT);
+
+  attachInterrupt(digitalPinToInterrupt(2), ISR_ch1, CHANGE);
+  attachInterrupt(digitalPinToInterrupt(3), ISR_ch3, CHANGE);
+
+  // MOTOR OUTPUT
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  stopMotors();
+  Serial.begin(115200);
+}
+
+void loop() {
+  uint16_t ch1, ch3;
+
+  noInterrupts();
+  ch1 = ch1Pulse; // rool
+  ch3 = ch3Pulse; // gaas
+  interrupts();
+
+  // DEBUG
+  Serial.print("CH1: "); Serial.print(ch1);
+  Serial.print("  CH3: "); Serial.println(ch3);
+
+  // ===== DEADZONE =====
+  bool forward = ch3 > 1600;
+  bool backward = ch3 < 1400;
+  bool left = ch1 < 1400;
+  bool right = ch1 > 1600;
+
+  if (forward) {
+    if (left) {
+      turnLeft();
+    } else if (right) {
+      turnRight();
+    } else {
+      moveForward();
+    }
+  }
+  else if (backward) {
+    if (left) {
+      turnLeftBackward();
+    } else if (right) {
+      turnRightBackward();
+    } else {
+      moveBackward();
+    }
+  }
+  else {
+    stopMotors();
+  }
+
+  delay(20); // RC kaader
+}
+
+// ===== MOTOR FUNCTIONS =====
+// ===== MOTOR FUNCTIONS (PARANDATUD) =====
+
+// EDASI – mõlemad rattad samapidi
+void moveForward() {
+  // Vasak mootor edasi
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+
+  // Parem mootor edasi (pööratud loogika)
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+// TAGASI – mõlemad rattad samapidi
+void moveBackward() {
+  // Vasak mootor tagasi
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  // Parem mootor tagasi (pööratud loogika)
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+// VASAK pööre (parem ratas liigub)
+void turnLeft() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+// PAREM pööre (vasak ratas liigub)
+void turnRight() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
+
+// TAGASI + VASAK
+void turnLeftBackward() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+// TAGASI + PAREM
+void turnRightBackward() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
+
+void stopMotors() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
+
 
 ---
 
