@@ -60,7 +60,7 @@ Arduino programm loeb vastuvõtjalt tulevaid PWM-signaale ja tõlgendab need lii
 
 ## Kood
 
-cpp
+```cpp
 
 // ===== RC INPUT (TG-IA6B) =====
 
