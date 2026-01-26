@@ -247,7 +247,7 @@ void stopMotors() {
   digitalWrite(IN4, LOW);
 }
 
-~~~
+```
 
 ---
 
