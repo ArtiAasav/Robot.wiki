@@ -27,10 +27,11 @@ Robotit juhitakse Turnigy puldi ja TGY-iA6B vastuvõtja abil.
 ---
 
 ## Skeemid, joonised ja ehitus
-Robot on ehitatud 2WD platvormile. Arduino, mootoridraiver on kinnitatud roboti raamile ning ühendatud juhtmete abil.
+Robot on ehitatud 2WD platvormile. Arduino, mootoridraiver ja akud on kinnitatud roboti raamile ning ühendatud juhtmete abil. TGY-IA6B vastuvõtja on ühendatud ainult juhtmetega ning istub raami peal teiste asjade vahel.
 
 <img width="740" height="761" alt="image" src="https://github.com/user-attachments/assets/1c2967f5-52e6-4b66-ab40-b9a245d8dde6" />
 
+https://github.com/user-attachments/assets/2f12d8d2-c872-476c-bc27-f982638ba7f2
 
 ---
 
@@ -40,7 +41,7 @@ Robot on ehitatud 2WD platvormile. Arduino, mootoridraiver on kinnitatud roboti 
 - 2 × ratas
 - 1 × tugiratas
 - Mootoridraiver L298N
-- TGY-iA6B vastuvõtja
+- TGY-IA6B vastuvõtja
 - Turnigy pult
 - Toiteallikas akud
 - Juhtmed
