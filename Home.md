@@ -31,8 +31,6 @@ Robot on ehitatud 2WD platvormile. Arduino, mootoridraiver ja akud on kinnitatud
 
 <img width="740" height="761" alt="image" src="https://github.com/user-attachments/assets/1c2967f5-52e6-4b66-ab40-b9a245d8dde6" />
 
-https://github.com/user-attachments/assets/2f12d8d2-c872-476c-bc27-f982638ba7f2
-
 ---
 
 ## Kasutatud komponendid
@@ -254,7 +252,7 @@ void stopMotors() {
 
 ![20260126_135852](https://github.com/user-attachments/assets/299424e7-cc5e-49eb-a2a7-4c07a72b77ee)
 
-- Video link, kus robot liigub ja läbib takistusi
+https://github.com/user-attachments/assets/2f12d8d2-c872-476c-bc27-f982638ba7f2
 
 ---
 
