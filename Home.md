@@ -6,7 +6,7 @@ Projekti eesmärk on ehitada robot, mis suudab liikuda ja läbida takistustega r
 ---
 
 ## Projekti idee ja kirjeldus
-Projektiks on kahe veoga (2WD) ratastega robot, mis põhineb Arduino mikrokontrolleril. Robot on mõeldud liikumiseks takistustega rajal ning selle juhtimine toimub kaugjuhtimispuldi abil.
+Projektiks on kahe veoga (2WD) ratastega robot, mis põhineb Arduino mikrokontrolleril. Robot on mõeldud liikumiseks ja takistuste vältimiseks ning selle juhtimine toimub kaugjuhtimispuldi abil.
 
 Projekt on inspireeritud Arduino Project Hubi juhendist „Create Your Own 2WD Arduino Robot“, kuid Bluetooth-juhtimise asemel kasutatakse RC-juhtimist Turnigy puldi ja TGY-iA6B vastuvõtjaga.
 
@@ -27,24 +27,22 @@ Robotit juhitakse Turnigy puldi ja TGY-iA6B vastuvõtja abil.
 ---
 
 ## Skeemid, joonised ja ehitus
-Robot on ehitatud 2WD šassiile. Arduino, mootoridraiver ja vastuvõtja on kinnitatud roboti raamile ning ühendatud juhtmete abil.
+Robot on ehitatud 2WD platvormile. Arduino, mootoridraiver on kinnitatud roboti raamile ning ühendatud juhtmete abil.
 
-Siia tuleb lisada:
-- Fotod roboti ehitamisest
-- Ühendusskeem
-- Pildid komponentide paigutusest
+<img width="740" height="761" alt="image" src="https://github.com/user-attachments/assets/1c2967f5-52e6-4b66-ab40-b9a245d8dde6" />
+
 
 ---
 
 ## Kasutatud komponendid
-- Arduino Uno või Arduino Nano
+- Arduino Uno
 - 2 × DC mootor
 - 2 × ratas
 - 1 × tugiratas
-- Mootoridraiver (nt L298N)
+- Mootoridraiver L298N
 - TGY-iA6B vastuvõtja
 - Turnigy pult
-- Toiteallikas (akupakk või patareid)
+- Toiteallikas akud
 - Juhtmed
 - 2WD roboti raam
 
@@ -252,20 +250,20 @@ void stopMotors() {
 ---
 
 ## Pildid ja videod töötavast robotist
-Siia lisa:
-- Pildid töötavast robotist
+
+![20260126_135852](https://github.com/user-attachments/assets/299424e7-cc5e-49eb-a2a7-4c07a72b77ee)
+
 - Video link, kus robot liigub ja läbib takistusi
 
 ---
 
 ## Probleemid ja ebaõnnestumised
 Projekti käigus esines järgmisi probleeme:
-- Mootorid ei reageerinud alguses õigesti puldi signaalidele
-- Vastuvõtja signaalide kalibreerimine võttis aega
-- Juhtmete ühendamine oli alguses keeruline
-- Mootorite toide ei olnud alguses piisav
+- Mootorid töötasid üksteise suhtes vastupidi
+- Juhtmete ühendamine oli alguses vale
+- Robot ei reageerinud alguses puldi signaalidele
 
-Probleemid lahendati katsetamise ja vigade parandamise teel.
+Probleemid lahendati katsetamise, vingumise ja vigade parandamise teel.
 
 ---
 
